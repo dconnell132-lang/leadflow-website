@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/seo.mjs generate",
     "build": "tsc -b && vite build",
+    "postbuild": "node scripts/seo.mjs prerender",
     "lint": "oxlint",
     "preview": "vite preview"
   },

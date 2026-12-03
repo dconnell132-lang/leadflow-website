@@ -11,6 +11,8 @@ import { Workflow } from './components/sections/Workflow'
 import { AboutPage } from './pages/About'
 import { ContactPage } from './pages/Contact'
 import { SignupPage } from './pages/Signup'
+import { ResourcesPage, SeoPage } from './pages/SeoPage'
+import { seoPages } from './content/seo/pages.generated'
 
 const Results = lazy(() => import('./components/sections/Results').then(module => ({ default: module.Results })))
 
@@ -19,6 +21,9 @@ function App() {
   if (path === '/about') return <AboutPage />
   if (path === '/contact') return <ContactPage />
   if (path === '/signup') return <SignupPage />
+  if (path === '/resources') return <ResourcesPage />
+  const seoPage = seoPages.find(page => `/${page.slug}` === path)
+  if (seoPage) return <SeoPage page={seoPage} />
   return <><Navbar /><main><Hero /><Problem /><Product /><Suspense fallback={<div className="results-placeholder" aria-hidden="true" />}><Results /></Suspense><Workflow /><Features /><Integrations /><Roi /><Pricing /><FinalCta /></main><Footer /></>
 }
 
